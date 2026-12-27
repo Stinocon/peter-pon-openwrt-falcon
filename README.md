@@ -103,6 +103,45 @@ cd openwrt
 make -j"$(nproc)"
 ```
 
+### On a Mac
+
+The build runs on Linux. On a Mac, run the same steps in a Linux container of the Mac's architecture (arm64 on Apple
+silicon; Docker Desktop will do), with this `Dockerfile` in the working folder:
+
+```dockerfile
+FROM debian:bookworm
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      autoconf automake bison build-essential bzip2 ca-certificates cpio diffstat ecj fastjar file \
+      flex gawk gettext git libbz2-dev libelf-dev libgmp-dev liblz4-dev liblzma-dev libmpc-dev \
+      libmpfr-dev libncurses-dev libssl-dev libtool libzstd-dev patch pkg-config python3 \
+      python3-setuptools quilt rsync squashfs-tools swig time unzip wget xz-utils zlib1g-dev \
+ && rm -rf /var/lib/apt/lists/* \
+ && ln -sf /bin/bash /bin/sh \
+ && useradd -m -u 1000 builder
+
+USER builder
+WORKDIR /build
+```
+
+```sh
+# on the Mac, in the working folder
+docker build -t peter-pon-build .
+docker volume create peter-pon-build
+docker run -dit --name peter-pon -v peter-pon-build:/build peter-pon-build
+docker cp FIRMWARE.bin peter-pon:/build/
+docker exec -it peter-pon bash
+```
+
+In the container, at `/build`, run the steps above, with `make -j6` in place of `make -j"$(nproc)"` when Docker Desktop
+has 8 GB. Keep the working folder in the container volume, not in a folder shared from the Mac: the macOS file system
+ignores case by default, and OpenWrt's build check refuses a case-insensitive one. Build as an ordinary user, not root:
+as root, `make` fails in `configure`. Checked on an Apple M1 Pro with Docker Desktop (Debian bookworm arm64, 8 GB,
+`make -j6`): the build finished in 23 minutes and wrote the image. Copy it to the Mac with `docker cp
+peter-pon:/build/openwrt/bin/targets/lantiq/falcon/<image> .`. After a restart, `docker start -ai peter-pon` reopens
+the container.
+
 `setup.sh` clones OpenWrt at the pinned commit (`openwrt.pin`) into `openwrt/`, applies `patches/` (our changes to OpenWrt's
 own files), copies `tree/` (our packages) over it, takes the feeds at their pinned commits (`feeds.pin`) and seeds `.config`
 from `config.seed`.
