@@ -169,6 +169,6 @@ been run on the real thing, it says so where it matters.
 | Linux (x86-64) | a PC |
 | Windows (x86-64) | Windows 11 in a virtual machine: detect and an installation on a real module |
 | macOS (x86-64) | not yet |
-| macOS (Apple silicon) | not yet |
+| macOS (Apple silicon) | an Apple M1 Pro: detect and images on a real MA5671A |
 
 <!-- /tested -->

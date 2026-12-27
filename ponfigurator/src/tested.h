@@ -21,12 +21,13 @@
 #define PONF_TESTED_BOARDS "sps", "cig",
 #endif
 #ifndef PONF_TESTED_HOSTS
-#define PONF_TESTED_HOSTS "linux-x86_64", "windows-x86_64",
+#define PONF_TESTED_HOSTS "linux-x86_64", "windows-x86_64", "macos-arm64",
 #endif
 /* what each was run on: id, the README's words (tools/tested_gen.py reads it; the program does not) */
 #define PONF_TESTED_NOTES { "sps", "a real module: upgrade in place, the other image, both images, the image switch, set-up, and a " \
 	"cross-flash from the vendor's firmware line" }, { "cig", "an installation on a real module, by a user, in ten minutes" }, \
 	{ "linux-x86_64", "a PC" }, \
-	{ "windows-x86_64", "Windows 11 in a virtual machine: detect and an installation on a real module" },
+	{ "windows-x86_64", "Windows 11 in a virtual machine: detect and an installation on a real module" }, \
+	{ "macos-arm64", "an Apple M1 Pro: detect and images on a real MA5671A" },
 
 #endif

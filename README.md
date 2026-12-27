@@ -35,8 +35,8 @@ A GPON SFP module is a complete fibre terminal and a small Linux computer. The v
   form that opens an issue here, and an API for scripts and AI agents (`omng agent`).
 - **From a PC:** [ponfigurator](ponfigurator/README.md) (Linux, Windows, macOS; pages in the browser, or a console) reads the
   module, makes the backup, shows what will be written, installs Peter-Pon after one confirmation and sets the module up. It has run
-  on a real MA5671A, from Linux and from Windows, and a user has installed with it on a real Nokia G-010S-A; not yet on a real
-  Zyxel PMG3000-D20B, nor on a Mac.
+  on a real MA5671A, from Linux, from Windows and from an Apple silicon Mac; a user has installed with it on a real Nokia G-010S-A;
+  not yet on a real Zyxel PMG3000-D20B.
   It also builds languages of the web interface into the firmware, while it installs or as a file of its own.
 - **Fast to start, restart and upgrade:** the module answers on the LAN 14 s after the boot loader starts it, against 53 s for
   a community build of the vendor's firmware on the same module, while running far more. After a restart it answers again
